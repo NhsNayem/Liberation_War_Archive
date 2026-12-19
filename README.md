@@ -17,6 +17,10 @@ This is a local website and contribution intake server. It binds to `127.0.0.1` 
 
 The contact email is optional; without it, the page displays that no administrator address has been configured. To stop the server, press `Ctrl+C`.
 
+## Live chat
+
+The site loads the supplied Tawk.to widget with its Property ID and Widget ID from `chat.js`. Visitors and the archive administrator use the official Tawk.to widget and dashboard; this app does not generate replies or store chat messages. The widget requires an internet connection and an active Tawk.to property. For human-only operation, review the property's triggers, greeting, and AI/automated-response settings in Tawk.to and disable any automated responses you do not want. Verify visitor messages and manual replies in the Tawk.to dashboard before relying on live chat.
+
 ## Local contribution handling
 
 - The form saves each submission as a JSON file in `private-data\submissions` and any accepted attachment in `private-data\uploads`.

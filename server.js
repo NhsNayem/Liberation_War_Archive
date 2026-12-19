@@ -70,14 +70,23 @@ app.use(helmet({
     directives: {
       defaultSrc: ["'self'"],
       baseUri: ["'self'"],
-      connectSrc: ["'self'"],
-      fontSrc: ["'self'", "https://fonts.gstatic.com"],
+      connectSrc: [
+        "'self'",
+        "https://*.tawk.to",
+        "wss://*.tawk.to",
+        "https://*.tawk.link",
+        "wss://*.tawk.link"
+      ],
+      fontSrc: ["'self'", "https://fonts.gstatic.com", "https://*.tawk.to", "https://*.tawk.link"],
       formAction: ["'self'"],
       frameAncestors: ["'none'"],
-      imgSrc: ["'self'", "data:"],
+      frameSrc: ["'self'", "https://*.tawk.to", "https://*.tawk.link"],
+      imgSrc: ["'self'", "data:", "https://*.tawk.to", "https://*.tawk.link", "https://cdn.jsdelivr.net"],
+      mediaSrc: ["'self'", "blob:", "https://*.tawk.to", "https://*.tawk.link"],
       objectSrc: ["'none'"],
-      scriptSrc: ["'self'"],
-      styleSrc: ["'self'", "https://fonts.googleapis.com"],
+      scriptSrc: ["'self'", "https://embed.tawk.to", "https://*.tawk.to", "https://cdn.jsdelivr.net"],
+      styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "https://*.tawk.to", "https://*.tawk.link"],
+      styleSrcAttr: ["'unsafe-inline'"],
       upgradeInsecureRequests: null
     }
   }
@@ -86,6 +95,7 @@ app.use(helmet({
 app.get("/", (_request, response) => response.sendFile(path.join(ROOT, "index.html")));
 app.get("/styles.css", (_request, response) => response.sendFile(path.join(ROOT, "styles.css")));
 app.get("/app.js", (_request, response) => response.sendFile(path.join(ROOT, "app.js")));
+app.get("/chat.js", (_request, response) => response.sendFile(path.join(ROOT, "chat.js")));
 app.get("/assets/:filename", (request, response, next) => {
   if (!ALLOWED_ASSETS.has(request.params.filename)) {
     response.sendStatus(404);
